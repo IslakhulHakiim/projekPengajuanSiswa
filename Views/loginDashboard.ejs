@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login - pendataan kondisi siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Helvetica', 'Arial', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 text-slate-800">
+
+    <div class="w-full max-w-4xl bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <!-- sisi kiri -->
+        <div class="bg-[#475569] text-white p-8 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-xl mb-6">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                </div>
+                <h1 class="text-2xl font-bold lowercase">pendataan kondisi siswa</h1>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed lowercase">
+                    bersama mendukung layanan dan pendampingan siswa agar proses belajar lebih nyaman dan terpantau.
+                </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/15 text-xs text-slate-300 lowercase">
+                <p><i class="fa-solid fa-shield-check mr-2"></i>data terjaga untuk kebutuhan layanan sekolah</p>
+            </div>
+        </div>
+
+        <!-- sisi kanan -->
+        <div class="p-8 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-6 bg-slate-100 p-1 rounded-xl text-xs font-medium lowercase">
+                <button type="button" id="tab-login" onclick="switchAuthTab('login')"
+                    class="flex-1 py-2 rounded-lg bg-[#6C7A89] text-white transition">
+                    login
+                </button>
+                <button type="button" id="tab-register" onclick="switchAuthTab('register')"
+                    class="flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-800 transition">
+                    register siswa
+                </button>
+            </div>
+
+            <% if (typeof messages !== 'undefined' && messages.error) { %>
+                <div class="mb-4 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium lowercase">
+                    <%= messages.error %>
+                </div>
+            <% } %>
+            <% if (typeof messages !== 'undefined' && messages.success) { %>
+                <div class="mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium lowercase">
+                    <%= messages.success %>
+                </div>
+            <% } %>
+
+            <!-- form login -->
+            <div id="panel-login">
+                <h2 class="text-xl font-bold text-slate-800 lowercase">masuk ke akun anda</h2>
+                <p class="text-xs text-slate-500 mt-1 mb-5 lowercase">silakan login untuk melanjutkan</p>
+
+                <form action="/" method="post" class="space-y-4">
+                    <div>
+                        <label for="username" class="block text-xs font-medium text-slate-600 mb-1.5 lowercase">username</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input id="username" type="text" name="username" required placeholder="masukkan username..."
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#6C7A89]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs font-medium text-slate-600 mb-1.5 lowercase">password</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input id="password" type="password" name="password" required placeholder="••••••••"
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#6C7A89]">
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#6C7A89] hover:bg-[#586472] text-white text-sm font-medium transition lowercase">
+                        login
+                    </button>
+                </form>
+            </div>
+
+            <!-- form register -->
+            <div id="panel-register" class="hidden">
+                <h2 class="text-xl font-bold text-slate-800 lowercase">buat akun siswa</h2>
+                <p class="text-xs text-slate-500 mt-1 mb-5 lowercase">daftar akun baru untuk mengisi pendataan kondisi</p>
+
+                <form action="/register" method="post" class="space-y-3.5 text-sm">
+                    <div>
+                        <label for="reg-nama" class="block text-xs font-medium text-slate-600 mb-1 lowercase">nama lengkap</label>
+                        <input id="reg-nama" type="text" name="nama_lengkap" required placeholder="contoh: muhammad islakhul hakiim"
+                            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C7A89]">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="reg-username" class="block text-xs font-medium text-slate-600 mb-1 lowercase">username</label>
+                            <input id="reg-username" type="text" name="username" required placeholder="username unik..."
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C7A89]">
+                        </div>
+                        <div>
+                            <label for="reg-kelas" class="block text-xs font-medium text-slate-600 mb-1 lowercase">kelas</label>
+                            <input id="reg-kelas" type="text" name="kelas" required placeholder="contoh: xi rpl c"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C7A89]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="reg-password" class="block text-xs font-medium text-slate-600 mb-1 lowercase">password</label>
+                        <input id="reg-password" type="password" name="password" required minlength="6" placeholder="minimal 6 karakter..."
+                            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#6C7A89]">
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#6C7A89] hover:bg-[#586472] text-white text-sm font-medium transition lowercase">
+                        daftar akun
+                    </button>
+                </form>
+            </div>
+
+            <p class="text-[11px] text-slate-400 text-center mt-6 lowercase">
+                © 2026 pendataan kondisi siswa
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function switchAuthTab(mode) {
+            const isRegister = mode === 'register';
+            const panelLogin = document.getElementById('panel-login');
+            const panelRegister = document.getElementById('panel-register');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            panelLogin.classList.toggle('hidden', isRegister);
+            panelRegister.classList.toggle('hidden', !isRegister);
+
+            if (isRegister) {
+                tabRegister.className = 'flex-1 py-2 rounded-lg bg-[#6C7A89] text-white transition';
+                tabLogin.className = 'flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-800 transition';
+            } else {
+                tabLogin.className = 'flex-1 py-2 rounded-lg bg-[#6C7A89] text-white transition';
+                tabRegister.className = 'flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-800 transition';
+            }
+        }
+    </script>
+<script src="script.js"></script>
+</body>
+</html>
